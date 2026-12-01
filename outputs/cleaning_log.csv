@@ -1,0 +1,11 @@
+metric,row_count
+cleaned_rows,5496601
+dropped_exact_duplicates,6303
+dropped_invalid_event_type,0
+dropped_invalid_price,12406
+dropped_invalid_timestamp,0
+dropped_missing_keys,0
+sampled_users,266072
+sampled_rows_2019-Nov.csv,3383655
+sampled_rows_2019-Oct.csv,2131655
+sampled_rows_before_cleaning,5515310

@@ -1,0 +1,5 @@
+# Resume bullets
+
+- Built a reproducible DuckDB pipeline that sampled complete user histories across two months and cleaned **5.50 million** eCommerce events from **5.52 million** sampled rows; see [outputs/cleaning_log.csv](../outputs/cleaning_log.csv).
+- Analyzed **1.15 million** sessions with strict-order and any-order funnels; **3.96%** completed the strict view → cart → purchase path. Built weekly activity and purchase cohorts with **204,242** eligible users; week-1 activity retention was **23.10%**. Sources: [funnel outputs](../outputs/funnel_overall.csv), [cohort headline](../outputs/cohort_headline.csv).
+- Evaluated the Cookie Cats test with two-sided proportion tests, Holm correction, and 10,000 bootstrap resamples; gate 40 reduced day-7 retention by **0.82 percentage points** (adjusted p=**0.00311**), while the sample-ratio check flagged p=**0.00861**. Recommended **DON'T SHIP** pending an allocation audit. Sources: [A/B results](../outputs/ab_test_results.csv), [SRM](../outputs/ab_test_srm.csv), [recommendation](../outputs/ab_test_recommendation.csv).

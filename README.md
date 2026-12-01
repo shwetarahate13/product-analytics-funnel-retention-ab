@@ -73,6 +73,8 @@ The saved A/B outputs are [data checks](outputs/ab_test_data_checks.csv), [group
 
 The cohort is the Monday-start week of a sampled user's first recorded event. The source covers 2019-10-01 through 2019-11-30. Its first event week (starting 2019-09-30) and last event week (starting 2019-11-25) are partial, so both are excluded from the headline cohort and weekly activity calculations. Headline follow-up uses complete weeks from 2019-10-07 through 2019-11-18; later cohort-age rows are included only when that full follow-up week is observable.
 
+Weekly activity retention counts a cohort user with at least one event in that week; weekly purchase retention counts a user with at least one purchase. Week 0 is the cohort week. Each later week uses only cohorts with a complete observation period for that week.
+
 This leaves **7 complete cohort weeks and 204,242 eligible cohort users**; 61,748 users whose first recorded event fell in an incomplete edge week are excluded. At week 1, across six cohorts with complete follow-up, **40,844 of 176,787 users were active (23.10%)**, and **4,504 made a purchase (2.55%)**. At week 2, activity retention was **19.58%** and purchase retention was **2.07%** among 147,423 eligible users. Denominators narrow for later weeks as newer cohorts lack complete follow-up.
 
 ![Weekly activity retention by first-event cohort week](figures/cohort_retention_heatmap.png)
@@ -82,18 +84,32 @@ The cohort outputs are [activity retention](outputs/cohort_activity_retention.cs
 ## Reproduce the current analysis
 
 ```sh
+python3 -m venv .venv
 source .venv/bin/activate
+python -m pip install -r requirements.txt
+# Download Kaggle data using docs/SETUP_NEEDED.md; keep credentials outside Git.
 python scripts/run_cleaning.py
 python scripts/run_funnel.py
 .venv/bin/jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=600 notebooks/ab_test.ipynb
 python scripts/run_cohorts.py
 ```
 
-The cleaning runner writes the ignored sample Parquet and a small aggregate log. The funnel runner writes aggregate CSVs and figures. Dependency versions are pinned in [requirements.txt](requirements.txt).
+The cleaning runner writes the ignored sample Parquet and a small aggregate log. The funnel and cohort runners write aggregate CSVs and figures. The notebook writes A/B tables and figures. Dependency versions are pinned in [requirements.txt](requirements.txt).
+
+## Technology
+
+Python 3.9.6; DuckDB 1.2.2; pandas 2.2.3; NumPy 1.26.4; SciPy 1.13.1; statsmodels 0.14.4; Matplotlib 3.9.4; seaborn 0.13.2; Plotly 6.0.1; Jupyter 1.1.1 / nbconvert 7.16.6; and Kaggle CLI 1.6.17. Versions are pinned in [requirements.txt](requirements.txt).
+
+## Portfolio documents
+
+- [Decision memo](memo/decision_memo.md)
+- [Resume bullets](docs/RESUME_BULLETS.md)
+- [Interview notes](docs/INTERVIEW_NOTES.md)
+- [Tableau build guide and dashboard](dashboard/) — to be added in M6.
 
 ## Remaining work
 
-Weekly cohorts and retention, the decision memo, interview/resume notes, and dashboard assets are tracked in [docs/PROGRESS.md](docs/PROGRESS.md).
+The Plotly dashboard, Tableau build guide, final verification, and public-repository checks are tracked in [docs/PROGRESS.md](docs/PROGRESS.md).
 
 ## Known limitations
 
@@ -102,5 +118,5 @@ Weekly cohorts and retention, the decision memo, interview/resume notes, and das
 - Any-order counts ignore sequence; their stage ratios are descriptive event-presence ratios, not causal step conversions.
 - The Cookie Cats sample-ratio-mismatch p-value is 0.00861; assignment/exposure logging should be checked before acting on the A/B estimate.
 - The Cookie Cats dataset listing reports an unknown license; raw data are not redistributed in this repository.
-- Users first seen in the available data may have visited earlier; the cohort analysis will document this left-censoring caveat.
+- Users first seen in the available data may have visited earlier; cohorts are first-recorded-event cohorts, not necessarily new customers.
 - No Tableau workbook is included; the project will provide a build guide and dashboard-ready assets.

@@ -1,0 +1,7 @@
+kpi,value
+total_sessions,1150461.0
+strict_view_sessions,1149949.0
+strict_cart_sessions,114246.0
+strict_purchase_sessions,45611.0
+purchase_sessions_without_view,325.0
+purchase_sessions_without_view_share,0.004648900713785063

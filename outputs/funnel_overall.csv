@@ -1,0 +1,7 @@
+segment_type,segment_value,funnel_type,stage_order,stage,sessions,base_sessions,conversion_denominator_sessions,conversion_basis,conversion_from_previous,dropoff_from_previous
+overall,all_sessions,any_order,1,view,1149949,1150461,1150461,segment_base,0.9995549610112816,0.00044503898871839365
+overall,all_sessions,any_order,2,cart,115525,1150461,1149949,previous_stage,0.10046097696506541,0.8995390230349346
+overall,all_sessions,any_order,3,purchase,69909,1150461,115525,previous_stage,0.6051417442112097,0.3948582557887903
+overall,all_sessions,strict_order,1,view,1149949,1150461,1150461,segment_base,0.9995549610112816,0.00044503898871839365
+overall,all_sessions,strict_order,2,cart_after_view,114246,1150461,1149949,previous_stage,0.09934875372733921,0.9006512462726608
+overall,all_sessions,strict_order,3,purchase_after_order,45611,1150461,114246,previous_stage,0.39923498415699454,0.6007650158430055

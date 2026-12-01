@@ -6,19 +6,19 @@
 - [x] M1 — Clean REES46 data in DuckDB; `outputs/cleaning_log.csv` produced from both months.
 - [x] M2 — Session-level strict-order and any-order funnels with segmented outputs and figures.
 - [x] M3 — Executed Cookie Cats A/B notebook, tests, bootstrap intervals, figures, and recommendation.
-- [ ] M4 — Weekly cohorts and retention (next).
-- [ ] M5 — Stakeholder memo, full README, and interview/resume notes.
+- [x] M4 — Weekly activity and purchase retention by cohort; excluded incomplete edge weeks and documented left-censoring.
+- [ ] M5 — Stakeholder memo, full README, and interview/resume notes (next).
 - [ ] M6 — Dashboard exports, Tableau guide, and interactive Plotly dashboard.
 - [ ] M7 — Final verification.
 
 ## Current state
 
-GitHub authentication, the `gh api user` identity lookup, Kaggle CLI access, and dependency checks passed on 2026-12-02. M0–M2 are on public `main`. M1 sampled both months: 266,072 users, 5,515,310 sampled rows, and 5,496,601 cleaned rows. M2 built 1,150,461 sessions; strict-order stages were 1,149,949 views, 114,246 ordered carts, and 45,611 ordered purchases. M3 used 90,189 Cookie Cats users, found SRM p=0.00861, and observed a −0.82 percentage-point day-7 retention difference for `gate_40` (Holm-adjusted p=0.00311); recommendation: DON'T SHIP. Raw data and the 207 MB cleaned Parquet stay under ignored `data/`; Kaggle credentials remain outside Git.
+GitHub authentication, the `gh api user` identity lookup, Kaggle CLI access, and dependency checks passed on 2026-12-02. M0–M3 are on public `main`. M1 sampled both months: 266,072 users, 5,515,310 sampled rows, and 5,496,601 cleaned rows. M2 built 1,150,461 sessions; strict-order stages were 1,149,949 views, 114,246 ordered carts, and 45,611 ordered purchases. M3 used 90,189 Cookie Cats users, found SRM p=0.00861, and observed a −0.82 percentage-point day-7 retention difference for `gate_40` (Holm-adjusted p=0.00311); recommendation: DON'T SHIP. M4 retained 204,242 users in seven complete first-event cohorts; week-1 activity retention was 23.10% among 176,787 eligible users. The heatmap and aggregate outputs are produced from the cleaned sample. Raw data and the 207 MB cleaned Parquet stay under ignored `data/`; Kaggle credentials remain outside Git.
 
 ## Exact commands to resume
 
 1. From the repository root: `source .venv/bin/activate`.
 2. Check space with `df -h .`; source data and intermediate event-level outputs are large and remain gitignored.
 3. M1 rerun: `python scripts/run_cleaning.py`; it reads whichever default REES46 month files exist in `data/raw/`.
-4. Next, implement `sql/03_cohorts.sql` and `scripts/run_cohorts.py`, then run `.venv/bin/python scripts/run_cohorts.py` against `data/processed/cleaned_sample.parquet`.
-5. For each milestone, verify the listed outputs and checks, update this checklist, stage only that milestone's named files, commit, and push to `main`.
+4. Next, use the verified output CSVs to create `memo/decision_memo.md`, `docs/RESUME_BULLETS.md`, and `docs/INTERVIEW_NOTES.md`; check `command -v pandoc` and `command -v weasyprint` before deciding whether to export a PDF.
+5. For each milestone, verify every written number against its output CSV, update this checklist, stage only that milestone's named files, commit, and push to `main`.

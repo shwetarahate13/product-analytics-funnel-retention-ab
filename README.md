@@ -69,6 +69,16 @@ Intervals use 10,000 user-level bootstrap resamples with seed 42. Holm adjustmen
 
 The saved A/B outputs are [data checks](outputs/ab_test_data_checks.csv), [group balance and SRM](outputs/ab_test_group_balance.csv), [retention test results](outputs/ab_test_results.csv), [bootstrap intervals](outputs/ab_test_bootstrap_ci.csv), [outlier summary](outputs/ab_test_outliers.csv), and [recommendation](outputs/ab_test_recommendation.csv).
 
+## Weekly cohorts and retention
+
+The cohort is the Monday-start week of a sampled user's first recorded event. The source covers 2019-10-01 through 2019-11-30. Its first event week (starting 2019-09-30) and last event week (starting 2019-11-25) are partial, so both are excluded from the headline cohort and weekly activity calculations. Headline follow-up uses complete weeks from 2019-10-07 through 2019-11-18; later cohort-age rows are included only when that full follow-up week is observable.
+
+This leaves **7 complete cohort weeks and 204,242 eligible cohort users**; 61,748 users whose first recorded event fell in an incomplete edge week are excluded. At week 1, across six cohorts with complete follow-up, **40,844 of 176,787 users were active (23.10%)**, and **4,504 made a purchase (2.55%)**. At week 2, activity retention was **19.58%** and purchase retention was **2.07%** among 147,423 eligible users. Denominators narrow for later weeks as newer cohorts lack complete follow-up.
+
+![Weekly activity retention by first-event cohort week](figures/cohort_retention_heatmap.png)
+
+The cohort outputs are [activity retention](outputs/cohort_activity_retention.csv), [purchase retention](outputs/cohort_purchase_retention.csv), [headline weekly retention](outputs/cohort_headline.csv), and [calendar/exclusion summary](outputs/cohort_summary.csv). A user's first recorded event in this dataset does not prove the user is a new customer; earlier activity may predate the available data (left-censoring).
+
 ## Reproduce the current analysis
 
 ```sh
@@ -76,6 +86,7 @@ source .venv/bin/activate
 python scripts/run_cleaning.py
 python scripts/run_funnel.py
 .venv/bin/jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=600 notebooks/ab_test.ipynb
+python scripts/run_cohorts.py
 ```
 
 The cleaning runner writes the ignored sample Parquet and a small aggregate log. The funnel runner writes aggregate CSVs and figures. Dependency versions are pinned in [requirements.txt](requirements.txt).

@@ -1,0 +1,10 @@
+metric,value
+complete_cohort_weeks,7
+coverage_end,2019-11-30
+coverage_start,2019-10-01
+eligible_cohort_users,204242
+first_complete_week_start,2019-10-07
+first_incomplete_week_start,2019-09-30
+last_complete_week_start,2019-11-18
+last_incomplete_week_start,2019-11-25
+users_in_incomplete_cohort_weeks,61748

@@ -1,0 +1,15 @@
+dataset,metric,value,unit,source_output
+eCommerce,total_sessions,1150461.0,sessions,funnel_overall.csv
+eCommerce,strict_view_to_cart_rate,0.0993487537273392,proportion,funnel_overall.csv
+eCommerce,strict_cart_to_purchase_rate,0.3992349841569945,proportion,funnel_overall.csv
+eCommerce,strict_full_path_rate,0.039645846317258905,proportion,funnel_overall.csv
+eCommerce,purchase_sessions_without_view,325.0,sessions,purchase_sessions_without_view.csv
+eCommerce,purchase_sessions_without_view_share,0.004648900713785,proportion,purchase_sessions_without_view.csv
+eCommerce,week1_activity_retention,0.2310350874215864,proportion,cohort_headline.csv
+eCommerce,week1_purchase_retention,0.0254769864299976,proportion,cohort_headline.csv
+eCommerce,week1_eligible_users,176787.0,users,cohort_headline.csv
+Cookie Cats,gate30_day7_retention,0.1902013422818791,proportion,ab_test_results.csv
+Cookie Cats,gate40_day7_retention,0.1820000439666732,proportion,ab_test_results.csv
+Cookie Cats,gate40_minus_gate30_day7_difference,-0.0082012983152059,proportion,ab_test_results.csv
+Cookie Cats,day7_holm_adjusted_p_value,0.0031084999512286,p-value,ab_test_results.csv
+Cookie Cats,sample_ratio_mismatch_p_value,0.0086079878108362,p-value,ab_test_srm.csv

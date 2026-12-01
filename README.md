@@ -81,6 +81,10 @@ This leaves **7 complete cohort weeks and 204,242 eligible cohort users**; 61,74
 
 The cohort outputs are [activity retention](outputs/cohort_activity_retention.csv), [purchase retention](outputs/cohort_purchase_retention.csv), [headline weekly retention](outputs/cohort_headline.csv), and [calendar/exclusion summary](outputs/cohort_summary.csv). A user's first recorded event in this dataset does not prove the user is a new customer; earlier activity may predate the available data (left-censoring).
 
+## Interactive dashboard
+
+Open the [self-contained Plotly dashboard](dashboard/index.html) locally; it embeds Plotly.js and does not load chart code from a CDN. The matching [dashboard KPI](outputs/dashboard_kpis.csv), [funnel](outputs/dashboard_funnel.csv), and [cohort](outputs/dashboard_cohort.csv) exports are small aggregated tables. The [Tableau build guide](dashboard/TABLEAU_BUILD_GUIDE.md) describes sheets, fields, and charts for a separate workbook; no Tableau workbook is included.
+
 ## Reproduce the current analysis
 
 ```sh
@@ -92,9 +96,10 @@ python scripts/run_cleaning.py
 python scripts/run_funnel.py
 .venv/bin/jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=600 notebooks/ab_test.ipynb
 python scripts/run_cohorts.py
+python scripts/build_dashboard.py
 ```
 
-The cleaning runner writes the ignored sample Parquet and a small aggregate log. The funnel and cohort runners write aggregate CSVs and figures. The notebook writes A/B tables and figures. Dependency versions are pinned in [requirements.txt](requirements.txt).
+The cleaning runner writes the ignored sample Parquet and a small aggregate log. The funnel and cohort runners write aggregate CSVs and figures. The notebook writes A/B tables and figures. The dashboard runner exports dashboard CSVs and builds the self-contained HTML. Dependency versions are pinned in [requirements.txt](requirements.txt).
 
 ## Technology
 
@@ -105,11 +110,12 @@ Python 3.9.6; DuckDB 1.2.2; pandas 2.2.3; NumPy 1.26.4; SciPy 1.13.1; statsmodel
 - [Decision memo](memo/decision_memo.md)
 - [Resume bullets](docs/RESUME_BULLETS.md)
 - [Interview notes](docs/INTERVIEW_NOTES.md)
-- [Tableau build guide and dashboard](dashboard/) — to be added in M6.
+- [Interactive Plotly dashboard](dashboard/index.html)
+- [Tableau build guide](dashboard/TABLEAU_BUILD_GUIDE.md)
 
 ## Remaining work
 
-The Plotly dashboard, Tableau build guide, final verification, and public-repository checks are tracked in [docs/PROGRESS.md](docs/PROGRESS.md).
+Final verification and public-repository checks are tracked in [docs/PROGRESS.md](docs/PROGRESS.md).
 
 ## Known limitations
 
@@ -119,4 +125,4 @@ The Plotly dashboard, Tableau build guide, final verification, and public-reposi
 - The Cookie Cats sample-ratio-mismatch p-value is 0.00861; assignment/exposure logging should be checked before acting on the A/B estimate.
 - The Cookie Cats dataset listing reports an unknown license; raw data are not redistributed in this repository.
 - Users first seen in the available data may have visited earlier; cohorts are first-recorded-event cohorts, not necessarily new customers.
-- No Tableau workbook is included; the project will provide a build guide and dashboard-ready assets.
+- No Tableau workbook is included; the build guide is for a workbook the portfolio owner will create.

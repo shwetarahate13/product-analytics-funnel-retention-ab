@@ -173,7 +173,9 @@ def main() -> None:
         font={"family":"Arial, sans-serif","size":12},
     )
     path = DASHBOARD / "index.html"
-    fig.write_html(path, full_html=True, include_plotlyjs=True, config={"responsive":True,"displaylogo":False})
+    fig.write_html(path, full_html=True, include_plotlyjs=True,
+                   config={"responsive":True,"displaylogo":False},
+                   div_id="product-analytics-dashboard")
     html = "\n".join(line.rstrip() for line in path.read_text(encoding="utf-8").splitlines()) + "\n"
     path.write_text(html, encoding="utf-8")
     if re.search(r'<script[^>]+src=["\']https?://', html, flags=re.IGNORECASE) \

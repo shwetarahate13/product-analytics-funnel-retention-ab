@@ -1,0 +1,2 @@
+recommendation,primary_metric,rule,reason
+DON'T SHIP,retention_7,"Ship only if day-7 lift >= 1 percentage point, Holm-adjusted p < 0.05, day-1 decline < 1 percentage point, and SRM p >= 0.05.","Day-7 gate_40 minus gate_30 is -0.82 percentage points (relative -4.31%; 95% bootstrap CI [-1.32, -0.31] pp; Holm-adjusted p=0.0031085). The rule requires at least +1.00 pp. Day-1 difference is -0.59 pp (guardrail -1.00 pp); sample-ratio-mismatch p=0.00860799 (must be >=0.05 to ship)."

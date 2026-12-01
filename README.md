@@ -48,24 +48,48 @@ There were **325 purchase sessions without a view**, or **0.46%** of purchase se
 
 ![Strict-order purchase rate by top category](figures/funnel_category_strict_rate.png)
 
+## Cookie Cats A/B test
+
+The executed [notebook](notebooks/ab_test.ipynb) checks all 90,189 rows, finds no duplicate `userid` values, and compares `gate_40` with `gate_30`. Group sizes are 45,489 and 44,700 respectively. Against an expected 50/50 split, the sample-ratio-mismatch test gives χ²(1)=6.90 and p=0.00861; this is a release risk that should be investigated before relying on the treatment estimate.
+
+| Metric | gate_30 | gate_40 | Difference (gate_40 − gate_30) | Two-sided p | Holm-adjusted p | 95% bootstrap CI for absolute difference |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Day 1 retention | 44.82% | 44.23% | −0.59 pp (−1.32% relative) | 0.0744 | 0.0744 | [−1.25, 0.06] pp |
+| Day 7 retention | 19.02% | 18.20% | −0.82 pp (−4.31% relative) | 0.00155 | 0.00311 | [−1.32, −0.31] pp |
+
+Intervals use 10,000 user-level bootstrap resamples with seed 42. Holm adjustment covers the two retention metrics. The day-7 decline is statistically significant after adjustment; its point estimate is about 8 fewer retained users per 1,000. The project uses a 1 percentage-point day-7 lift as a practical launch threshold, because no business value model is available.
+
+**Recommendation: DON'T SHIP gate_40.** It does not improve day-7 retention, the observed decline is statistically significant, and the allocation check flags a sample-ratio mismatch. Investigate the assignment and exposure logging, then validate any revised gate in a fresh randomized test with engagement and monetization guardrails.
+
+`sum_gamerounds` has a long tail: the 3×IQR upper fence is 189 rounds, 5,704 users (6.32%) exceed it, and the maximum is 49,854. These users remain in both retention tests because rounds are not part of the binary retention outcomes. The rounds figure clips its display at the 99.5th percentile (623 rounds) only.
+
+![Day 1 and day 7 retention by gate with Wilson intervals](figures/ab_test_retention.png)
+
+![Cookie Cats game-round distribution with display clipping](figures/ab_test_gamerounds.png)
+
+The saved A/B outputs are [data checks](outputs/ab_test_data_checks.csv), [group balance and SRM](outputs/ab_test_group_balance.csv), [retention test results](outputs/ab_test_results.csv), [bootstrap intervals](outputs/ab_test_bootstrap_ci.csv), [outlier summary](outputs/ab_test_outliers.csv), and [recommendation](outputs/ab_test_recommendation.csv).
+
 ## Reproduce the current analysis
 
 ```sh
 source .venv/bin/activate
 python scripts/run_cleaning.py
 python scripts/run_funnel.py
+.venv/bin/jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=600 notebooks/ab_test.ipynb
 ```
 
 The cleaning runner writes the ignored sample Parquet and a small aggregate log. The funnel runner writes aggregate CSVs and figures. Dependency versions are pinned in [requirements.txt](requirements.txt).
 
 ## Remaining work
 
-Cookie Cats A/B testing, weekly cohorts and retention, the decision memo, interview/resume notes, and dashboard assets are tracked in [docs/PROGRESS.md](docs/PROGRESS.md).
+Weekly cohorts and retention, the decision memo, interview/resume notes, and dashboard assets are tracked in [docs/PROGRESS.md](docs/PROGRESS.md).
 
 ## Known limitations
 
 - The eCommerce analysis uses a deterministic approximately 5% user sample; results describe this sample.
 - Funnel session attributes use the first viewed product (or first event if there is no view), although a session can span multiple categories or brands.
 - Any-order counts ignore sequence; their stage ratios are descriptive event-presence ratios, not causal step conversions.
+- The Cookie Cats sample-ratio-mismatch p-value is 0.00861; assignment/exposure logging should be checked before acting on the A/B estimate.
+- The Cookie Cats dataset listing reports an unknown license; raw data are not redistributed in this repository.
 - Users first seen in the available data may have visited earlier; the cohort analysis will document this left-censoring caveat.
 - No Tableau workbook is included; the project will provide a build guide and dashboard-ready assets.

@@ -1,0 +1,8 @@
+check,value
+rows,90189
+unique_userids,90189
+duplicate_user_rows,0
+duplicate_userids,0
+missing_required_rows,0
+unexpected_version_rows,0
+invalid_retention_rows,0

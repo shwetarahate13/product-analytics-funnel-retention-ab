@@ -1,0 +1,2 @@
+q1_gamerounds,q3_gamerounds,iqr_gamerounds,extreme_outlier_upper_fence,p99_5_gamerounds,max_gamerounds,users_above_3x_iqr_fence,share_above_3x_iqr_fence,handling
+5.0,51.0,46.0,189.0,623.0599999999977,49854,5704,0.06324496335473284,Retain all users for retention tests; clip only the display at p99.5.
